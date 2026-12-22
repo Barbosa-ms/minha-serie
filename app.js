@@ -333,7 +333,7 @@ function bmr() {
 /* ---------- Painéis ---------- */
 let sheetFocus;
 function sheet(title, body) {
-  const el = $('#sheet'); if (el.hidden) sheetFocus = document.activeElement;
+  const el = $('#sheet'); if (el.hidden) sheetFocus = document.activeElement; delete el.dataset.day;
   el.innerHTML = `<div class="sheet-in" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="sheet-head"><h2>${esc(title)}</h2><button class="icon" data-act="close" aria-label="Fechar">${ICON.x}</button></div>${body}</div>`;
   el.hidden = false; document.body.style.overflow = 'hidden'; el.querySelector('[data-act="close"]').focus({ preventScroll: true });
 }
@@ -418,7 +418,7 @@ function finish(effort) {
   const h = { id: uid(), day: s.day, split: s.split, nome: s.nome, start: s.start, effort, min: c.min, kcal: c.kcal, volume: c.volume, sets: c.sets, itens, prs };
   state.history.unshift(h); state.session = null; state.timer = null;
   if (state.split === s.split) state.day = nextDay();
-  save(); drawTimer(); keepAwake(); render(true); histSheet(h.id, 'Treino concluído');
+  save(); drawTimer(); keepAwake(); render(true); sharePrompt(h.id);
 }
 function histSheet(id, title) {
   const h = state.history.find(x => x.id === id); if (!h) return;
@@ -427,7 +427,7 @@ function histSheet(id, title) {
     ${!h.kcal ? '<p class="muted">Sem peso no perfil, as calorias ficaram em zero.</p>' : ''}
     ${h.prs?.length ? `<p><b>Nova melhor carga:</b> ${h.prs.map(x => esc(exById(x).nome)).join(', ')}.</p>` : ''}
     <div class="stack">${h.itens.map(i => `<div><h3>${esc(exById(i.ex).nome)}</h3><p class="muted num">${setsText(i)}</p></div>`).join('')}</div>
-    <button class="btn main wide" data-act="close">Fechar</button><button class="btn quiet danger" data-act="hist-del" data-v="${h.id}">Excluir registro</button>`);
+    <div class="two"><button class="btn" data-act="close">Fechar</button><button class="btn main" data-act="share" data-v="${h.id}">Compartilhar</button></div><button class="btn quiet danger" data-act="hist-del" data-v="${h.id}">Excluir registro</button>`);
 }
 
 /* ---------- Cópia de segurança ---------- */

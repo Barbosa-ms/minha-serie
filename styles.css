@@ -139,3 +139,15 @@ body.timer-on #toast { bottom: calc(var(--tabs) + 158px + var(--safe-b)); }
 .week .today { color: var(--chalk); font-weight: 750; }
 @media (max-width: 350px) { .plates { gap: 8px } .plate { width: 62px; height: 62px } .sets .last-col { display: none } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+
+/* Compartilhar treino */
+.share-preview { display: grid; place-items: center; background: var(--field); border-radius: 14px; padding: 12px; }
+.share-preview canvas { display: block; width: auto; height: auto; max-width: 100%; max-height: 46dvh; border-radius: 8px; box-shadow: 0 6px 24px rgb(0 0 0 / .45); }
+.share-bgs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding-top: 4px; }
+.share-bg { display: grid; gap: 4px; justify-items: center; color: var(--dust); font-size: 12px; font-weight: 600; padding: 0; }
+.share-bg canvas, .share-gal { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 8px; border: 2px solid var(--line); display: grid; place-items: center; background: var(--raised); overflow: hidden; }
+.share-gal svg { width: 28px; height: 28px; stroke: var(--chalk); stroke-width: 2; fill: none; }
+.share-gal canvas { width: 100%; height: 100%; border: 0; border-radius: 0; }
+.share-bg[aria-pressed="true"] { color: var(--chalk); }
+.share-bg[aria-pressed="true"] canvas, .share-bg[aria-pressed="true"] .share-gal { border-color: var(--chalk); }
+.share-bg[aria-pressed="true"] .share-gal canvas { border: 0; }
